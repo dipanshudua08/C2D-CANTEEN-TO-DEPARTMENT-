@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop desk – CampusDash demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="dash.css"></head>
+<body><div id="top"></div><main class="wrap">
+<h1 class="pt">Shop desk</h1><p class="sub">Incoming orders for your shop.</p>
+<div class="dtools"><label>Shop <select id="sel"></select></label><button class="btn alt sm" id="tog" data-act="tog"></button><span id="tl"></span></div>
+<div class="stats" id="stats"></div><div id="tbl"></div>
+</main>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+<script>
+nav("Shop desk");
+const SEL=$("sel");SEL.innerHTML=SHOPS.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join("");SEL.onchange=()=>render();$("tl").innerHTML=tools();
+function render(){const sid=+SEL.value,s=SHOPS.find(x=>x.id===sid),list=orders().filter(o=>o.shop===s.name),closed=load("cd_closed",[]).includes(sid),n=f=>list.filter(f).length;
+ $("tog").textContent=closed?"Shop is closed. Reopen":"Shop is open. Close temporarily";
+ $("stats").innerHTML=stats([["New orders",n(o=>o.st===0)],["In progress",n(o=>o.st>=1&&o.st<=3)],["With delivery",n(o=>o.st===4)],["Delivered",n(o=>o.st===5)],["Priority waiting",n(o=>o.prio&&o.st>=0&&o.st<=2)],["Sales (items)",inr(list.filter(o=>o.st===5).reduce((a,o)=>a+o.sub,0))]]);
+ $("tbl").innerHTML=table(list,o=>o.st===0?btn("acc",o.id,"Accept")+" "+btn("rej",o.id,"Reject","alt"):o.st===1?btn("prep",o.id,"Start preparing"):o.st===2?btn("rdy",o.id,"Mark ready"):"")}
+bind((a,id)=>{if(a==="acc")upd(id,o=>o.st=1);if(a==="rej")upd(id,o=>{o.st=-1;o.rej=true});if(a==="prep")upd(id,o=>o.st=2);if(a==="rdy")upd(id,o=>o.st=3);
+ if(a==="tog"){const c=load("cd_closed",[]),i=c.indexOf(+SEL.value);i>=0?c.splice(i,1):c.push(+SEL.value);save("cd_closed",c)}});
+render();
+</script></body></html>

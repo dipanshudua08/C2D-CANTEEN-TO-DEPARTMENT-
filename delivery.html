@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery – CampusDash demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="dash.css"></head>
+<body><div id="top"></div><main class="wrap">
+<h1 class="pt">Delivery partner</h1><p class="sub">Orders ready at the shop, and your deliveries.</p>
+<p class="priv">Customer phone numbers are never shown to delivery partners. Only first name and drop point.</p>
+<div class="dtools"><label>Delivery partner (demo) <select id="psel"></select></label></div>
+<div class="dtools" id="tl"></div><div class="stats" id="stats"></div>
+<h2 class="sec">Available for pickup</h2><div id="av"></div><h2 class="sec">On the way</h2><div id="mine"></div>
+</main>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+<script>
+nav("Delivery");$("tl").innerHTML=tools();$("psel").innerHTML=PARTNERS.map(p=>`<option>${esc(p)}</option>`).join("");$("psel").value=load("cd_partner",PARTNERS[0]);$("psel").onchange=()=>save("cd_partner",$("psel").value);
+function render(){const l=orders(),a=l.filter(o=>o.st===3),m=l.filter(o=>o.st===4),d=l.filter(o=>o.st===5);
+ $("stats").innerHTML=stats([["Available",a.length],["On the way",m.length],["Completed",d.length],["Delivery fees (sample earnings)",inr(d.reduce((s,o)=>s+o.fee,0))]]);
+ $("av").innerHTML=table(a,o=>btn("take",o.id,"Accept delivery"));$("mine").innerHTML=table(m,o=>btn("done",o.id,"Mark delivered"))}
+bind((a,id)=>{if(a==="take")upd(id,o=>{o.st=4;o.by=$("psel").value});if(a==="done")upd(id,o=>o.st=5)});render();
+</script></body></html>

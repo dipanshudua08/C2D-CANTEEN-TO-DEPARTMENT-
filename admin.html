@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin – CampusDash demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="dash.css"></head>
+<body><div id="top"></div><main class="wrap">
+<h1 class="pt">Admin</h1><p class="sub">Platform overview and controls.</p>
+<div class="dtools" id="tl"></div><div class="stats" id="stats"></div>
+<h2 class="sec">Orders by status</h2><div id="bars"></div>
+<h2 class="sec">Delivery fee</h2><div class="dtools"><label>Fee in ₹ <input id="fee" type="number" min="0" max="100" style="width:90px;padding:8px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)"></label><button class="btn sm" data-act="fee">Save</button><span id="feeMsg" class="priv" role="status"></span></div>
+<h2 class="sec">Approvals (sample applicants)</h2><div class="grid" id="apps"></div>
+<h2 class="sec">Complaints (sample)</h2><div class="grid" id="cmp"></div>
+<h2 class="sec">Registered users (this browser)</h2><div id="users"></div>
+<h2 class="sec">All orders</h2><div id="tbl"></div>
+</main>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+<script>
+nav("Admin");$("tl").innerHTML=tools();
+const APPS=[{id:"s1",name:"Xerox & Binding Corner",type:"Shop applicant",st:"Pending"},{id:"d1",name:"Rohit Kumar",type:"Delivery partner applicant",st:"Pending"},{id:"d2",name:"Anita Das",type:"Delivery partner applicant",st:"Approved"}];
+const CMP=[{id:"c1",t:"CD9001 · Binding was loose",r:false},{id:"c2",t:"CD9003 · Delivered late",r:false}];
+function render(){const l=orders(),n=f=>l.filter(f).length,del=l.filter(o=>o.st===5),mx=Math.max(1,...STAT.map((s,i)=>n(o=>o.st===i)));
+ $("stats").innerHTML=stats([["Total orders",l.length],["Active",n(o=>o.st>=0&&o.st<5)],["Delivered",del.length],["Cancelled or rejected",n(o=>o.st===-1)],["Revenue (delivered)",inr(del.reduce((a,o)=>a+o.total,0))]]);
+ $("bars").innerHTML=STAT.map((s,i)=>{const c=n(o=>o.st===i);return`<div class="bar"><span>${s}</span><i style="width:${c/mx*60}%"></i><b>${c}</b></div>`}).join("");
+ $("tbl").innerHTML=table(l.slice(0,50));const us=load("cd_users",[]);$("users").innerHTML=us.length?`<div class="tw"><table><thead><tr><th>Name</th><th>ID</th><th>Role</th><th>Department</th><th>Mobile</th></tr></thead><tbody>${us.map(u=>`<tr class="${u.role==="teacher"?"prio":""}"><td>${esc(u.name)}</td><td>${esc(u.idno)}</td><td>${esc(u.role)}${u.role==="teacher"?'<span class="tbadge">Priority</span>':""}</td><td>${esc(u.dept)}</td><td>${esc(u.mobile.slice(0,2))}••••••${esc(u.mobile.slice(-2))}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty" style="border-radius:14px">No sign-ins yet. Use the sign-in page.</div>';if(document.activeElement!==$("fee"))$("fee").value=load("cd_fee",20);
+ $("apps").innerHTML=load("cd_apps",APPS).map(a=>`<div class="card"><h3>${esc(a.name)}</h3><div class="meta">${a.type}</div><div><span class="tag ${a.st==="Approved"?"open":a.st==="Suspended"?"closed":""}">${a.st}</span></div><div class="row"><span></span><span>${btn("ok",a.id,"Approve")}${btn("sus",a.id,"Suspend","alt")}</span></div></div>`).join("");
+ $("cmp").innerHTML=load("cd_cmp",CMP).map(c=>`<div class="card"><h3>${esc(c.t)}</h3><div><span class="tag ${c.r?"open":""}">${c.r?"Resolved":"Open"}</span></div>${c.r?"":`<div class="row"><span></span>${btn("res",c.id,"Mark resolved")}</div>`}</div>`).join("")}
+bind((a,id)=>{const setA=s=>{const l=load("cd_apps",APPS);l.find(x=>x.id===id).st=s;save("cd_apps",l)};
+ if(a==="ok")setA("Approved");if(a==="sus")setA("Suspended");
+ if(a==="res"){const l=load("cd_cmp",CMP);l.find(x=>x.id===id).r=true;save("cd_cmp",l)}
+ if(a==="fee"){const f=Number($("fee").value);if(!Number.isInteger(f)||f<0||f>100){$("feeMsg").textContent="Enter a whole number from 0 to 100.";return}save("cd_fee",f);$("feeMsg").textContent="Saved. Students now see a ₹"+f+" delivery fee (free above ₹300)."}});
+render();
+</script></body></html>

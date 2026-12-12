@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track order – CampusDash</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="dash.css"></head>
+<body>
+<div class="demo">Demo version: orders are saved only in this browser.</div>
+<header><div class="wrap nav"><a class="logo" href="index.html">Campus<b>Dash</b></a>
+<nav><a href="index.html">Shops</a><a href="track.html" style="color:var(--indigo);font-weight:700">Track order</a><span class="uchip" id="chip"></span></nav></div></header>
+<main class="wrap">
+<h1 class="pt">Track your order</h1>
+<p class="sub">Status updates when the shop and the delivery partner act on your order. These are status steps, not live map tracking.</p>
+<div class="dtools"><label>Order <select id="osel"></select></label></div>
+<div id="view"></div>
+</main>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+<script>
+const U=load("cd_user",null);if(!U)location.replace("login.html");
+$("chip").innerHTML=U?esc(String(U.name).split(" ").filter(w=>!/^(dr|prof|mr|mrs|ms)\.?$/i.test(w))[0]||"")+" · "+esc(U.dept)+(U.role==="teacher"?'<span class="tbadge">Priority</span>':"")+' <a href="#" id="lo">Logout</a>':"";
+if($("lo"))$("lo").onclick=e=>{e.preventDefault();localStorage.removeItem("cd_user");location.href="login.html"};
+let sel=new URLSearchParams(location.search).get("o")||"";
+function render(){const all=orders(),mine=U?all.filter(o=>o.idno===U.idno):[],rest=all.filter(o=>!mine.includes(o));
+ if(!all.length){$("osel").innerHTML="";$("view").innerHTML='<div class="empty" style="border-radius:14px">No orders yet. <a href="index.html">Place an order</a> or <a href="demo.html">add sample orders</a>.</div>';return}
+ const opt=o=>`<option value="${esc(o.id)}">${esc(o.id)} · ${esc(o.lines[0].n)}${o.lines.length>1?" +"+(o.lines.length-1):""} · ${label(o)}</option>`;
+ $("osel").innerHTML=(mine.length?`<optgroup label="Your orders">${mine.map(opt).join("")}</optgroup>`:"")+(rest.length?`<optgroup label="Sample orders">${rest.map(opt).join("")}</optgroup>`:"");
+ if(!all.some(o=>o.id===sel))sel=(mine[0]||all[0]).id;$("osel").value=sel;
+ const o=all.find(x=>x.id===sel),h=t=>(o.hist||[]).find(x=>x.st===t),ini=o.by?o.by.split(" ").map(w=>w[0]).join("").slice(0,2):"";
+ $("view").innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><h2>Order ${esc(o.id)}${o.prio?'<span class="tbadge">Priority</span>':""}</h2><div class="meta">${esc(o.shop)} · ${esc(o.time)}</div></div>${pill(o)}</div></div>
+ <div class="grid" style="margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))">
+ <div class="card"><h3>Progress</h3>${o.st===-1?`<p><span class="tag closed">${label(o)}</span></p>`:`<ul class="tl">${STAT.map((s,i)=>`<li class="${i<=o.st?"done":""}${i===o.st?" cur":""}">${s}${h(i)?` <span class="meta">· ${esc(h(i).t)}</span>`:""}</li>`).join("")}</ul>`}</div>
+ <div><div class="card"><h3>Delivery partner</h3>${o.by?`<div class="pcard"><div class="av">${esc(ini)}</div><div><b>${esc(o.by)}</b><div class="meta">Student delivery partner · ${o.st===5?"Delivered":"Assigned"}</div></div></div>`:'<p class="meta">A partner is assigned once the order is ready and one accepts it.</p>'}</div>
+ <div class="card" style="margin-top:18px"><h3>Deliver to</h3><p style="margin:0">${esc(o.loc)}</p>${o.note?`<p class="meta">“${esc(o.note)}”</p>`:""}</div></div>
+ <div class="card"><h3>Items and bill</h3>${o.lines.map(l=>`<div class="line"><span>${l.q} × ${esc(l.n)}${l.note?`<br><span class="meta">${esc(l.note)}</span>`:""}</span><span>${inr(l.p*l.q)}</span></div>`).join("")}
+ <div class="line"><span>Delivery fee</span><span>${o.fee?inr(o.fee):"Free"}</span></div><div class="line t"><span>Pay on delivery</span><span>${inr(o.total)}</span></div></div></div>`}
+$("osel").onchange=()=>{sel=$("osel").value;render()};addEventListener("storage",render);render();
+</script></body></html>

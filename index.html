@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusDash – Print, forms and stationery delivered on campus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo">Demo version: no server or login yet. Cart and orders are saved only in this browser.</div>
+<header><div class="wrap nav">
+  <a class="logo" href="#top">Campus<b>Dash</b></a>
+  <nav><a class="h" href="#shops">Shops</a><a class="h" href="#how">How it works</a><a class="h" href="#faq">FAQ</a><a class="h" href="demo.html">Demo dashboards</a>
+  <a href="track.html">Track order</a><a href="#" id="ordersLink">My orders</a><span id="uchip" class="uchip"></span>
+  <button class="btn cartbtn" id="cartBtn">Cart<span id="cnt">0</span></button></nav>
+</div></header>
+
+<main id="top">
+<div class="cine"><div class="orb o1"></div><div class="orb o2"></div><div class="wrap hero">
+  <div>
+    <h1>Your university paperwork, printed and delivered.</h1>
+    <p>Print documents, get enrollment forms, affidavits and stationery from desks on your campus. A student partner brings them to your block.</p>
+    <form class="search" id="searchForm" role="search"><input id="q" type="search" placeholder="Search: affidavit, form, notebook" aria-label="Search shops or items"><button class="btn">Search</button></form>
+  </div>
+  <div class="slip">
+    <h3>Where should we deliver?</h3>
+    <label for="hBlock">Block or hostel</label><select id="hBlock"></select>
+    <label for="hPoint">Room or delivery point</label><select id="hPoint"></select>
+    <div class="sum" id="hSum"></div>
+  </div>
+</div></div>
+
+<div class="wrap" id="shops">
+  <section>
+    <h2>Services on campus</h2><p class="sub">Pick a category, then choose a desk or shop.</p>
+    <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+    <div class="grid" id="shopGrid"></div>
+  </section>
+  <section id="menuSec" hidden>
+    <h2 id="menuTitle"></h2><p class="sub" id="menuSub"></p>
+    <div class="grid" id="prodGrid"></div>
+  </section>
+  <section id="results" hidden>
+    <h2>Search results</h2><p class="sub" id="resSub"></p>
+    <div class="grid" id="resGrid"></div>
+  </section>
+
+  <section id="how">
+    <h2>How CampusDash works</h2><p class="sub">Four steps, no waiting in queues.</p>
+    <ol class="steps">
+      <li><b>Choose a service</b><span>Printing, forms, affidavits or stationery.</span></li>
+      <li><b>Add details and location</b><span>Enter pages and copies, then pick your block and room.</span></li>
+      <li><b>The desk prepares it</b><span>You can see each status change.</span></li>
+      <li><b>Pay on delivery</b><span>Cash on Delivery for now. Online payment comes later.</span></li>
+    </ol>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2><p class="sub"></p>
+    <details><summary>How do I pay?</summary><p>Cash on Delivery only. You see the full amount, including the delivery fee, before you confirm.</p></details>
+    <details><summary>Can I cancel an order?</summary><p>Yes, while it is still in “Placed” status. After the shop accepts it, cancelling is not available.</p></details>
+    <details><summary>Can I upload my PDF here?</summary><p>Not in this demo. The file picker only fills in the document name. Real upload needs the backend, which is a later phase.</p></details>
+    <details><summary>Is an affidavit valid if I order it here?</summary><p>An affidavit must be signed before an authorised notary. The desk prepares the draft and stamp paper, but you need to visit the counter to sign. This site does not make any document legally valid by itself.</p></details>
+    <details><summary>Is the tracking live?</summary><p>No. You see status steps (accepted, preparing, on the way, delivered). Live map tracking is not built.</p></details>
+    <details><summary>Can I order from two desks at once?</summary><p>One desk or shop per order, so each order has one pickup point.</p></details>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap">CampusDash is a student project prototype. Shop names, items and prices are sample data. Support: support@campusdash.example (placeholder).</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside id="drawer" aria-label="Your cart">
+  <header><h3>Your cart</h3><button class="btn alt sm" id="closeCart">Close</button></header>
+  <div id="items"></div>
+  <div class="foot" id="cartFoot"></div>
+</aside>
+
+<dialog id="coDlg"><div class="dlg">
+  <h3>Confirm your order</h3>
+  <label for="cBlock">Block or hostel</label><select id="cBlock"></select>
+  <label for="cPoint">Room or delivery point</label><select id="cPoint"></select>
+  <label for="cName">Your name</label><input id="cName" maxlength="40" autocomplete="name">
+  <label for="cPhone">Phone (10 digits)</label><input id="cPhone" inputmode="numeric" maxlength="10">
+  <label for="cNote">Delivery instructions (optional)</label><textarea id="cNote" rows="2" maxlength="120"></textarea>
+  <div id="coSum" style="margin-top:14px"></div>
+  <p class="meta" style="margin:8px 0 0">Payment: Cash on Delivery</p>
+  <div class="err" id="coErr" role="alert"></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn alt" id="coCancel">Back</button><button class="btn" id="coPlace">Place order</button></div>
+</div></dialog>
+
+<dialog id="orDlg"><div class="dlg" id="orBody"></div></dialog>
+<dialog id="prDlg"><div class="dlg">
+  <h3>Custom print job</h3>
+  <label for="prFile">Document (optional)</label><input id="prFile" type="file" accept=".pdf,.doc,.docx">
+  <p class="hint">Demo: your file is not uploaded. Only its name is saved with the order.</p>
+  <label for="prName">Document name</label><input id="prName" maxlength="60" placeholder="e.g. Project report.pdf">
+  <div class="two"><div><label for="prPages">Pages</label><input id="prPages" type="number" min="1" max="500" value="1"></div>
+  <div><label for="prCopies">Copies</label><input id="prCopies" type="number" min="1" max="50" value="1"></div></div>
+  <div class="two"><div><label for="prColor">Colour</label><select id="prColor"><option value="bw">Black &amp; white</option><option value="color">Colour</option></select></div>
+  <div><label for="prSides">Sides</label><select id="prSides"><option>Single-sided</option><option>Double-sided</option></select></div></div>
+  <label for="prBind">Finishing</label><select id="prBind"><option value="none">None</option><option value="staple">Staple (+₹5 per copy)</option><option value="spiral">Spiral binding (+₹40 per copy)</option></select>
+  <div class="line t" style="margin-top:14px"><span>Estimated price</span><span id="prTotal"></span></div>
+  <div class="err" id="prErr" role="alert"></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn alt" id="prCancel">Back</button><button class="btn" id="prAdd">Add to cart</button></div>
+</div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

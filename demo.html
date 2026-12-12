@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo dashboards – CampusDash demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="dash.css"></head>
+<body><div id="top"></div><main class="wrap">
+<h1 class="pt">Demo dashboards</h1>
+<p class="sub">Pick a role to see its screens. This is a demo: there are no passwords or real accounts. Real login comes with the backend.</p>
+<div class="grid" id="roles"></div>
+<h2 class="sec">Suggested demo flow</h2>
+<ol class="steps"><li><b>Student</b><span>Open the student page, configure a print job and place a COD order.</span></li>
+<li><b>Shop desk</b><span>Accept the order, start preparing, mark it ready.</span></li>
+<li><b>Delivery</b><span>Accept the ready order, then mark it delivered.</span></li>
+<li><b>Student</b><span>Open "Track order" to see the partner name and timeline.</span></li>
+<li><b>Admin</b><span>Show statistics, change the delivery fee, approve a partner.</span></li></ol>
+<p class="priv">Tip: open the student page and a dashboard in two browser tabs. Dashboards refresh when another tab changes data.</p>
+<div class="dtools" id="tl"></div>
+</main>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+<script>
+nav("");
+$("roles").innerHTML=[["🎓","Student","index.html","Browse, order, track and cancel."],["🏪","Shop desk","shop.html","Accept orders, update status, open or close the shop."],["🛵","Delivery partner","delivery.html","Pick up ready orders and deliver them."],["🛡️","Admin","admin.html","Statistics, fees, approvals and complaints."]]
+ .map(r=>`<div class="card"><div class="ico" aria-hidden="true">${r[0]}</div><h3>${r[1]}</h3><div class="meta">${r[3]}</div><div class="row"><span></span><a class="btn sm" href="${r[2]}" style="text-decoration:none">Open</a></div></div>`).join("");
+$("tl").innerHTML=tools();function render(){}bind(()=>{});
+</script></body></html>
