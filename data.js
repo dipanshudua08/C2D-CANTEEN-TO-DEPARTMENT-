@@ -1,4 +1,4 @@
-/* CampusDash sample data. Edit shops, items, locations and fees here. */
+/* C2D sample data. Edit shops, items, locations and fees here. */
 const SHOPS=[
 {id:1,name:"Campus Print & Copy Centre",cat:"Print & Copy",icon:"🖨️",open:true,hours:"9 AM – 6 PM",print:true,items:[
 ["Passport photos (6 pcs)",40,"📸"],["Lamination (A4, per sheet)",20,"🧾"],["Scan to PDF (per page)",5,"📠"]]},
