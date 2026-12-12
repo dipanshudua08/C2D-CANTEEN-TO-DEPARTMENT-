@@ -1,4 +1,4 @@
-/* CampusDash app logic: cart, checkout, orders. Needs js/data.js loaded first. */
+/* C2D app logic: cart, checkout, orders. Needs js/data.js loaded first. */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const inr=n=>"₹"+n;
