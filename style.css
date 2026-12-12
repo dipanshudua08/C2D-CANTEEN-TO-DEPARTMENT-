@@ -1,4 +1,4 @@
-/* CampusDash styles: colors and fonts are defined in :root */
+/* C2D styles: colors and fonts are defined in :root */
 :root{--ink:#1B1F3B;--indigo:#2B3A8F;--sun:#FFC83D;--paper:#F6F7FC;--card:#fff;--line:#E1E4F0;--green:#17895E;--red:#C8362E;--muted:#5C6280;
 --h:'Bricolage Grotesque','Trebuchet MS',sans-serif;--b:'Instrument Sans','Segoe UI',Arial,sans-serif}
 @media(prefers-color-scheme:dark){:root{--ink:#EDEFFA;--paper:#12142A;--card:#1B1E3A;--line:#2D3158;--muted:#A3A9CB;--indigo:#8F9CFF}}
